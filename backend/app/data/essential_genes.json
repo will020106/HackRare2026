@@ -1,0 +1,13 @@
+{
+  "description": "Genes known to cause or associate with rare diseases (heuristic list for triage)",
+  "genes": [
+    "BRCA1", "BRCA2", "CFTR", "DMD", "F8", "F9", "HBB", "HTT", "NF1", "NF2",
+    "SCN1A", "SCN2A", "KCNQ2", "KCNQ3", "STXBP1", "CDKL5", "MECP2", "PCDH19",
+ "SLC2A1", "TSC1", "TSC2", "ATP7B", "PAH", "GAA", "SMN1", "SMN2",
+    "DMD", "COL6A1", "COL6A2", "LMNA", "RYR1", "MYH7", "PKP2", "DSP", "DSG2",
+    "APOB", "LDLR", "PCSK9", "FH", "VHL", "RET", "MEN1", "TP53", "PTEN",
+    "RB1", "WT1", "APC", "MLH1", "MSH2", "PMS2", "MSH6", "GJB2", "MYO7A",
+    "USH2A", "OTOF", "COL2A1", "FBN1", "TGFBR1", "TGFBR2", "SMAD3", "ACTA2",
+    "MYH11", "NOTCH3", "CACNA1A", "ATP1A2", "SCN1A", "PRRT2", "KCNA1"
+  ]
+}
