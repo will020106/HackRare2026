@@ -212,7 +212,7 @@ export default function VariantPage() {
                 <td>{count as number}</td>
                 <td>
                   {data.submitter_counts.total > 0
-                    ? ((count as number / data.submitter_counts.total) * 100).toFixed(1) + "%"
+                    ? (((count as number) / data.submitter_counts.total) * 100).toFixed(1) + "%"
                     : "—"}
                 </td>
               </tr>

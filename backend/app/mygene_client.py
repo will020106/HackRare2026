@@ -94,8 +94,29 @@ async def fetch_gene_info(client: httpx.AsyncClient, gene_symbol: str | None) ->
         return {"gene_symbol": gene_symbol, "summary": None, "text_for_symptom": gene_symbol or ""}
 
 
+# Synonyms for symptom matching (e.g. gene text may say "epilepsy" when user searches "Seizures")
+SYMPTOM_SYNONYMS: dict[str, list[str]] = {
+    "seizures": ["seizure", "epilepsy", "epileptic"],
+    "epilepsy": ["seizure", "seizures", "epileptic"],
+    "cardiomyopathy": ["cardiac", "heart", "myopathy"],
+    "long qt": ["long qt", "qt syndrome", "lqts", "kcnq1", "kcnh2"],
+}
+
 def gene_matches_symptom(text_for_symptom: str, symptom_keyword: str) -> bool:
-    """True if symptom keyword appears in gene summary/name/alias text (case-insensitive)."""
+    """True if symptom keyword or synonyms appear in gene text (case-insensitive substring).
+    text_for_symptom includes the returned summary string from MyGene for dynamic matching."""
     if not (symptom_keyword or (text_for_symptom and text_for_symptom.strip())):
         return False
-    return symptom_keyword.strip().lower() in (text_for_symptom or "").lower()
+    text = (text_for_symptom or "").lower()
+    key = symptom_keyword.strip().lower()
+    if key in text:
+        return True
+    for synonym in SYMPTOM_SYNONYMS.get(key, []):
+        if synonym in text:
+            return True
+    # Stem-style: "seizures" matches "seizure" and vice versa
+    if key.endswith("s") and key[:-1] in text:
+        return True
+    if key + "s" in text:
+        return True
+    return False

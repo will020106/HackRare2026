@@ -34,9 +34,10 @@ a {
 }
 
 .container {
-  max-width: 840px;
+  max-width: 80rem; /* max-w-7xl for table room */
   margin: 0 auto;
   padding: 2rem 1.5rem;
+  width: 100%;
 }
 
 .card {
